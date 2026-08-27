@@ -64,9 +64,20 @@ function Photogram({posts, setPosts, searchQuery, setSearchQuery}) {
     })
     .then((res) => res.json())
     .then((updatePost) => {
-        setPosts(posts.map((p) => (p.id === id ? {...p, ...updatePost} : p)));
+        console.log("API return", updatePost)
+        setPosts(posts.map((p) => (p.id === id ? {...p, ...updatePost, title: editTitle} : p)));
         setEditingId(null);
     })
+  }
+
+  //delete function 
+  function handleDelete(id) {
+    fetch(`https://dummyjson.com/posts/${id}`, {
+        method: "DELETE"
+    })
+    .then(()=> {
+        setPosts(posts.filter((p) => p.id !== id))
+    });
   }
   return (
     
@@ -110,6 +121,7 @@ function Photogram({posts, setPosts, searchQuery, setSearchQuery}) {
 
             <button onClick={() => handleComments(post.id)}>Comments</button>
             {post.isOwn && <button onClick={()=> handleEdit(post)}>Edit</button>}
+            {post.isOwn && <button onClick={()=> handleDelete(post.id)}>Delete</button>}
 
             {activePostId === post.id && (
                 <div>
